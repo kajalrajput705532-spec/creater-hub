@@ -1,0 +1,40 @@
+# OSX
+.DS_Store
+
+# node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Metro
+.metro-health-check*
+metro-cache/
+
+# Android/IntelliJ
+build/
+.idea/
+.gradle/
+local.properties
+*.iml
+*.hprof
+android/app/debug.keystore
+
+# iOS / CocoaPods
+ios/Pods/
+ios/build/
+*.xcworkspace
+!default.xcworkspace
+
+# Firebase config — keep secrets out of git
+android/app/google-services.json
+ios/GoogleService-Info.plist
+
+# Bundles
+*.jsbundle
+
+# Env
+.env
+Archive.zip
+Archive.zip
+Archive.zip
+Archive.zip

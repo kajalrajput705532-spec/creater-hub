@@ -1,0 +1,78 @@
+{
+  "buildFiles": [
+    "/Users/cloudshope/Downloads/creator-hub/node_modules/@react-native-community/netinfo/android/build/generated/source/codegen/jni/CMakeLists.txt",
+    "/Users/cloudshope/Downloads/creator-hub/node_modules/react-native-gesture-handler/android/CMakeLists.txt",
+    "/Users/cloudshope/Downloads/creator-hub/node_modules/react-native-image-picker/android/build/generated/source/codegen/jni/CMakeLists.txt",
+    "/Users/cloudshope/Downloads/creator-hub/node_modules/react-native-safe-area-context/android/src/main/jni/CMakeLists.txt",
+    "/Users/cloudshope/Downloads/creator-hub/node_modules/react-native-screens/android/src/main/jni/CMakeLists.txt",
+    "/Users/cloudshope/Downloads/creator-hub/node_modules/react-native/ReactAndroid/cmake-utils/default-app-setup/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/Users/cloudshope/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/Users/cloudshope/Downloads/creator-hub/android/app/.cxx/Debug/1j4z2447/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/Users/cloudshope/Library/Android/sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/Users/cloudshope/Downloads/creator-hub/android/app/.cxx/Debug/1j4z2447/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "react_codegen_safeareacontext::@7984cd80db47aa7b952a": {
+      "artifactName": "react_codegen_safeareacontext",
+      "abi": "arm64-v8a",
+      "output": "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libreact_codegen_safeareacontext.so",
+      "runtimeFiles": [
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/ee4713c89dc69faa668500deaee892a4/transformed/fbjni-0.6.0/prefab/modules/fbjni/libs/android.arm64-v8a/libfbjni.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/jsi/libs/android.arm64-v8a/libjsi.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so"
+      ]
+    },
+    "react_codegen_rngesturehandler_codegen::@39f233abcd2c728bc6ec": {
+      "artifactName": "react_codegen_rngesturehandler_codegen",
+      "abi": "arm64-v8a",
+      "output": "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libreact_codegen_rngesturehandler_codegen.so",
+      "runtimeFiles": [
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/ee4713c89dc69faa668500deaee892a4/transformed/fbjni-0.6.0/prefab/modules/fbjni/libs/android.arm64-v8a/libfbjni.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/jsi/libs/android.arm64-v8a/libjsi.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so"
+      ]
+    },
+    "react_codegen_RNImagePickerSpec::@f66ee9a2efecfb28bee4": {
+      "artifactName": "react_codegen_RNImagePickerSpec",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    },
+    "react_codegen_rnscreens::@25bcbd507e98d3a854ad": {
+      "artifactName": "react_codegen_rnscreens",
+      "abi": "arm64-v8a",
+      "output": "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libreact_codegen_rnscreens.so",
+      "runtimeFiles": [
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/ee4713c89dc69faa668500deaee892a4/transformed/fbjni-0.6.0/prefab/modules/fbjni/libs/android.arm64-v8a/libfbjni.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/jsi/libs/android.arm64-v8a/libjsi.so"
+      ]
+    },
+    "appmodules::@6890427a1f51a3e7e1df": {
+      "artifactName": "appmodules",
+      "abi": "arm64-v8a",
+      "output": "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libappmodules.so",
+      "runtimeFiles": [
+        "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libreact_codegen_rngesturehandler_codegen.so",
+        "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libreact_codegen_safeareacontext.so",
+        "/Users/cloudshope/Downloads/creator-hub/android/app/build/intermediates/cxx/Debug/1j4z2447/obj/arm64-v8a/libreact_codegen_rnscreens.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/reactnative/libs/android.arm64-v8a/libreactnative.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/ee4713c89dc69faa668500deaee892a4/transformed/fbjni-0.6.0/prefab/modules/fbjni/libs/android.arm64-v8a/libfbjni.so",
+        "/Users/cloudshope/.gradle/caches/8.10.2/transforms/512586cdb89cd2618502b3dee85521ce/transformed/react-android-0.76.5-debug/prefab/modules/jsi/libs/android.arm64-v8a/libjsi.so"
+      ]
+    },
+    "react_codegen_RNCNetInfoSpec::@c36c96bfd5b5770618a5": {
+      "artifactName": "react_codegen_RNCNetInfoSpec",
+      "abi": "arm64-v8a",
+      "runtimeFiles": []
+    }
+  }
+}

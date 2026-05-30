@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "376380432207",
+    "project_id": "creatorhub-52916",
+    "storage_bucket": "creatorhub-52916.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:376380432207:android:462fea407367ccd08baf3a",
+        "android_client_info": {
+          "package_name": "com.creatorhub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlbilFMNyjrEV7Fx1sD-u1PE53p8bIoTU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
