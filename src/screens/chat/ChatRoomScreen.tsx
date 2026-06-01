@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -8,23 +8,24 @@ import {
   TouchableOpacity,
   View,
   Text,
+  Alert,
 } from 'react-native';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
-import {ChatStackParamList} from '../../navigation/types';
-import {useAuthStore} from '../../store/authStore';
-import {chatService} from '../../services/chatService';
-import {colors, radius, spacing, typography} from '../../theme';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { ChatStackParamList } from '../../navigation/types';
+import { useAuthStore } from '../../store/authStore';
+import { chatService } from '../../services/chatService';
+import { colors, radius, spacing, typography } from '../../theme';
 import ScreenContainer from '../../components/ScreenContainer';
 import MessageBubble from '../../components/MessageBubble';
 import Loading from '../../components/Loading';
 import EmptyState from '../../components/EmptyState';
-import {ChatMessage} from '../../types';
+import { ChatMessage } from '../../types';
 
 type Props = NativeStackScreenProps<ChatStackParamList, 'ChatRoom'>;
 
-export default function ChatRoomScreen({route}: Props) {
+export default function ChatRoomScreen({ route }: Props) {
   const me = useAuthStore(s => s.user)!;
-  const {other} = route.params;
+  const { other } = route.params;
 
   const [chatId, setChatId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -64,13 +65,21 @@ export default function ChatRoomScreen({route}: Props) {
 
   const onSend = async () => {
     const text = draft.trim();
-    if (!text || !chatId || sending) return;
+    if (!text || sending) return;
+
+    if (!chatId) {
+      Alert.alert('Chat Error', 'Chat is not initialized yet. Please wait or try reopening the chat.');
+      return;
+    }
+
     setDraft('');
     setSending(true);
     try {
+      console.log('Sending message to:', chatId);
       await chatService.sendMessage(chatId, me.uid, text);
-    } catch {
-      // Restore the draft so the user doesn't lose their message on failure.
+    } catch (err: any) {
+      console.error('ChatRoomScreen: onSend Error:', err);
+      Alert.alert('Send Failed', `Error: ${err.message || 'Unknown error'}`);
       setDraft(text);
     } finally {
       setSending(false);
@@ -90,10 +99,10 @@ export default function ChatRoomScreen({route}: Props) {
           data={messages}
           keyExtractor={item => item.id}
           contentContainerStyle={styles.list}
-          renderItem={({item}) => (
+          renderItem={({ item }) => (
             <MessageBubble message={item} isMine={item.senderId === me.uid} />
           )}
-          onContentSizeChange={() => listRef.current?.scrollToEnd({animated: true})}
+          onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
           ListEmptyComponent={
             <EmptyState
               emoji="💬"
@@ -125,8 +134,8 @@ export default function ChatRoomScreen({route}: Props) {
 }
 
 const styles = StyleSheet.create({
-  flex: {flex: 1},
-  list: {paddingVertical: spacing.md, flexGrow: 1},
+  flex: { flex: 1 },
+  list: { paddingVertical: spacing.md, flexGrow: 1 },
   composer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -154,6 +163,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sendDisabled: {opacity: 0.5},
-  sendText: {...typography.bodyStrong, color: colors.textOnPrimary},
+  sendDisabled: { opacity: 0.5 },
+  sendText: { ...typography.bodyStrong, color: colors.textOnPrimary },
 });

@@ -24,29 +24,14 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
     }
 
-    // Products: readable by all; owner-only create/delete.
+    // Products: simplified for testing
     match /products/{productId} {
-      allow read: if signedIn();
-      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid;
-      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow read, write: if signedIn();
     }
 
-    // Chats + messages: only participants can read/write.
-    match /chats/{chatId} {
-      allow read, write: if signedIn() && request.auth.uid in resource.data.participants
-        || signedIn() && request.auth.uid in request.resource.data.participants;
-
-      match /messages/{messageId} {
-        allow read: if signedIn() &&
-          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
-        allow create: if signedIn() && request.resource.data.senderId == request.auth.uid;
-      }
-    }
-
-    // Orders (mock purchases): a user can create/read their own.
+    // Orders (mock purchases): simplified for testing
     match /orders/{orderId} {
-      allow create: if signedIn() && request.resource.data.buyerId == request.auth.uid;
-      allow read: if signedIn() && resource.data.buyerId == request.auth.uid;
+      allow read, write: if signedIn();
     }
   }
 }

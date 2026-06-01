@@ -2,6 +2,7 @@
 import {create} from 'zustand';
 import {Post} from '../types';
 import {postService} from '../services/postService';
+import { Alert } from 'react-native';
 
 interface FeedState {
   posts: Post[];
@@ -39,8 +40,9 @@ export const useFeedStore = create<FeedState>((set, get) => ({
     const liked = post.likes.includes(uid);
     try {
       await postService.toggleLike(post.id, uid, liked);
-    } catch {
-      set({error: 'Could not update like.'});
+    } catch (err: any) {
+      console.error('Failed to toggle like:', err);
+      Alert.alert('Like Error', err.message || 'Could not update like. Please try again.');
     }
   },
 }));

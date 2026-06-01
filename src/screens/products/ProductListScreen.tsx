@@ -29,8 +29,9 @@ export default function ProductListScreen({navigation}: Props) {
     try {
       await buy(product, user.uid);
       Alert.alert('Order confirmed', `You bought "${product.title}". (Mock purchase)`);
-    } catch {
-      Alert.alert('Purchase failed', 'Something went wrong. Please try again.');
+    } catch (err: any) {
+      console.error('Purchase failed:', err);
+      Alert.alert('Purchase failed', err.message || 'Something went wrong. Please try again.');
     } finally {
       setBuyingId(null);
     }

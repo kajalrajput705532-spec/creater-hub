@@ -161,5 +161,5 @@ npm run android      # or: npm run ios
 - **Why Zustand over Redux?** Server state already lives in Firestore listeners; Zustand only holds the thin client state (current user, UI flags), so Redux's boilerplate isn't justified here.
 - **Why the native SDK over the Firebase JS SDK?** Auth session persistence is automatic, performance is better, and it's the idiomatic choice for a bare RN app.
 - **Real-time** is driven entirely by Firestore `onSnapshot`; stores expose `start()`/`stop()` so listeners are tied to screen lifecycles and cleaned up on unmount.
-# creater
-# creater
+
+

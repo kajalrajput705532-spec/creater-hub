@@ -1,9 +1,9 @@
 // One-to-one real-time chat. A chat doc holds metadata + last message;
 // messages live in a subcollection so we can paginate/stream them efficiently.
-import {FirebaseFirestoreTypes} from '@react-native-firebase/firestore';
-import {firestore, COLLECTIONS} from '../config/firebase';
-import {ChatMessage, ChatSummary, AppUser} from '../types';
-import {chatIdFor} from '../utils/format';
+import { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
+import { firestore, COLLECTIONS } from '../config/firebase';
+import { ChatMessage, ChatSummary, AppUser } from '../types';
+import { chatIdFor } from '../utils/format';
 
 type Doc = FirebaseFirestoreTypes.QueryDocumentSnapshot;
 
@@ -27,8 +27,8 @@ export const chatService = {
       await ref.set({
         participants: [me.uid, other.uid],
         participantInfo: {
-          [me.uid]: {name: me.displayName, photo: me.photoURL},
-          [other.uid]: {name: other.displayName, photo: other.photoURL},
+          [me.uid]: { name: me.displayName || 'User', photo: me.photoURL ?? null },
+          [other.uid]: { name: other.displayName || 'User', photo: other.photoURL ?? null },
         },
         lastMessage: '',
         lastMessageAt: firestore.FieldValue.serverTimestamp(),

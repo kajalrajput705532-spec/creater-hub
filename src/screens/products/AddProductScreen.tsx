@@ -48,8 +48,9 @@ export default function AddProductScreen({navigation}: Props) {
         localImageUri: uri,
       });
       navigation.goBack();
-    } catch {
-      setFormError('Could not add the product. Please try again.');
+    } catch (err: any) {
+      console.error('AddProduct Error:', err);
+      setFormError(err.message || 'Could not add the product. Please try again.');
       setSubmitting(false);
     }
   };

@@ -35,6 +35,7 @@ export interface ChatMessage {
   senderId: string;
   text: string;
   createdAt: number | null;
+  status?: 'sending' | 'sent' | 'read';
   // local-only flag for optimistic UI while the write is in flight
   pending?: boolean;
 }

@@ -1,7 +1,7 @@
 import React from 'react';
-import {Text} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import Icon from 'react-native-vector-icons/Ionicons';
 import {colors, typography} from '../theme';
 import {
   AppTabsParamList,
@@ -17,7 +17,7 @@ import ChatRoomScreen from '../screens/chat/ChatRoomScreen';
 import ProductListScreen from '../screens/products/ProductListScreen';
 import AddProductScreen from '../screens/products/AddProductScreen';
 
-const Tabs = createBottomTabNavigator<AppTabsParamList>();
+const BottomTabs = createBottomTabNavigator<AppTabsParamList>();
 const FeedStack = createNativeStackNavigator<FeedStackParamList>();
 const ChatStack = createNativeStackNavigator<ChatStackParamList>();
 const ProductStack = createNativeStackNavigator<ProductStackParamList>();
@@ -71,38 +71,58 @@ function ProductStackNav() {
   );
 }
 
-// Simple text icons keep the bundle dependency-free; swap for an icon set if desired.
-function tabIcon(label: string) {
-  return ({color}: {color: string}) => (
-    <Text style={{fontSize: 18, color}}>{label}</Text>
-  );
-}
-
 export default function AppTabs() {
   return (
-    <Tabs.Navigator
+    <BottomTabs.Navigator
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: {backgroundColor: colors.surface, borderTopColor: colors.border},
-        tabBarLabelStyle: {...typography.tiny},
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          height: 65,
+          paddingBottom: 10,
+          paddingTop: 5,
+          elevation: 10,
+          shadowOpacity: 0.1,
+        },
+        tabBarLabelStyle: {
+          ...typography.tiny,
+          fontWeight: '600',
+          marginTop: -5,
+        },
       }}>
-      <Tabs.Screen
+      <BottomTabs.Screen
         name="FeedTab"
         component={FeedStackNav}
-        options={{title: 'Feed', tabBarIcon: tabIcon('◉')}}
+        options={{
+          title: 'Feed',
+          tabBarIcon: ({color, focused}) => (
+            <Icon name={focused ? "newspaper" : "newspaper-outline"} color={color} size={24} />
+          ),
+        }}
       />
-      <Tabs.Screen
+      <BottomTabs.Screen
         name="ChatTab"
         component={ChatStackNav}
-        options={{title: 'Chat', tabBarIcon: tabIcon('✉')}}
+        options={{
+          title: 'Chat',
+          tabBarIcon: ({color, focused}) => (
+            <Icon name={focused ? "chatbubble-ellipses" : "chatbubble-ellipses-outline"} color={color} size={24} />
+          ),
+        }}
       />
-      <Tabs.Screen
+      <BottomTabs.Screen
         name="ProductTab"
         component={ProductStackNav}
-        options={{title: 'Shop', tabBarIcon: tabIcon('▣')}}
+        options={{
+          title: 'Shop',
+          tabBarIcon: ({color, focused}) => (
+            <Icon name={focused ? "storefront" : "storefront-outline"} color={color} size={24} />
+          ),
+        }}
       />
-    </Tabs.Navigator>
+    </BottomTabs.Navigator>
   );
 }
